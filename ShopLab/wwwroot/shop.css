@@ -233,7 +233,7 @@ body {
 .loading { text-align: center; padding: 2rem; color: var(--text-muted); }
 .error-msg { text-align: center; padding: 2rem; color: #dc2626; background: #fee2e2; border-radius: 8px; }
 
-/* --- СТИЛИ ДЛЯ АДМИНКИ И ФОРМ --- */
+/* --- Стили для админки и форм --- */
 .btn-primary {
     background-color: var(--primary);
     color: white;
@@ -285,13 +285,14 @@ body {
     display: flex;
     align-items: center;
     gap: 15px;
-    height: 38px; /* Фиксированная высота для ровной линии */
+    height: 38px;
 }
 
 #admin-controls span {
     font-size: 0.85rem !important;
     color: var(--primary);
     font-weight: 800;
+    letter-spacing: 0.5px;
     margin: 0;
     display: flex;
     align-items: center;
@@ -332,4 +333,71 @@ body {
 #btn-logout:hover {
     background-color: var(--primary);
     color: white;
+}
+
+/* --- Стили для корзины и кнопки купить --- */
+.cart-icon {
+    background: var(--bg);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: var(--primary);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+#cart-count {
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+}
+
+.btn-buy {
+    background-color: #10b981;
+    color: white;
+    border: none;
+    padding: 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 1rem;
+    transition: background 0.2s;
+}
+
+.btn-buy:hover {
+    background-color: #059669;
+}
+
+.btn-buy:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.btn-remove-cart {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.btn-remove-cart:hover {
+    background: #fca5a5;
 }
