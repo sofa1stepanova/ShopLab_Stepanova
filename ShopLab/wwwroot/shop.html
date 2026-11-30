@@ -12,6 +12,11 @@
     <div class="search-bar">
         <input type="text" id="search-input" placeholder="Поиск по названию...">
     </div>
+
+    <button class="cart-icon" id="cart-btn" style="cursor: pointer; font-family: inherit; background: var(--bg); padding: 8px 16px; border-radius: 20px; font-weight: 600; color: var(--primary); border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 0.9rem;">
+        🛒 Корзина <span id="cart-count" style="background: var(--primary); color: white; border-radius: 50%; padding: 2px 8px; font-size: 0.8rem;">0</span>
+    </button>
+
     <div class="admin-status">
         <button id="btn-login" class="btn-primary">Войти как админ</button>
         <div id="admin-controls" style="display: none;">
@@ -59,6 +64,22 @@
         <div id="admin-actions" style="display: none; margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1rem;">
             <button id="btn-edit-modal" class="btn-edit">Редактировать</button>
             <button id="btn-delete-modal" class="btn-delete">Удалить</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно корзины -->
+<div id="cart-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="close-cart">&times;</span>
+        <h2 style="margin-bottom: 1.5rem;">Ваша корзина</h2>
+        <div id="cart-items-container"></div>
+        <div id="cart-summary" style="margin-top: 1.5rem; border-top: 1px solid #eee; padding-top: 1rem; display: none;">
+            <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-bottom: 1rem;">
+                <span>Итого:</span>
+                <span id="cart-total-price">0 ₽</span>
+            </div>
+            <button id="btn-checkout" class="btn-buy" style="font-size: 1.1rem; padding: 1rem;">Оформить заказ</button>
         </div>
     </div>
 </div>
