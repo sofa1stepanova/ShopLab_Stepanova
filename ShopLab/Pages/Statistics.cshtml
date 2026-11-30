@@ -1,0 +1,8 @@
+@page
+@model StatisticsModel
+@{ ViewData["Title"] = "Статистика"; }
+<p class="eyebrow">ЛАБОРАТОРИЯ / 02</p><h1>Статистика по категориям</h1><p>MongoDB группирует все товары, включая отсутствующие на складе, и вычисляет среднюю цену.</p>
+@if(Model.Error is not null) { <div class="error">@Model.Error</div> }
+<div class="card"><table><thead><tr><th>Категория</th><th>Товаров</th><th>Средняя цена, ₽</th></tr></thead><tbody>
+@foreach(var row in Model.Rows) { <tr><td>@row.Category</td><td>@row.Count</td><td>@row.AveragePrice.ToString("0.00")</td></tr> }
+</tbody></table></div><aside>GetStatisticsAsync → Aggregate → Group → Sort → результат на странице</aside>

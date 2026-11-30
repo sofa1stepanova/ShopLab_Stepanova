@@ -1,0 +1,6 @@
+@page
+@model DeleteModel
+@{ ViewData["Title"] = "Удалить товар"; }
+<h1>Удалить товар?</h1><p>@Model.Product?.Name</p><p class="mono">_id: @Model.Id</p><p>Будет удалён один документ с этим идентификатором.</p>
+@if(Model.Error is not null) { <div class="error">@Model.Error</div> }
+<form method="post"><input asp-for="Id" type="hidden"><button class="danger">Удалить из MongoDB</button> <a asp-page="/Index">Отмена</a></form>

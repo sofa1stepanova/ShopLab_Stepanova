@@ -1,0 +1,6 @@
+@page
+@model DocumentModel
+@{ ViewData["Title"] = "Документ MongoDB"; }
+<p class="eyebrow">ВЗГЛЯД В БАЗУ</p><h1>Документ MongoDB</h1><p>Документ прочитан из БД заново. Это Extended JSON: специальные типы BSON могут иметь обёртки.</p>
+@if(Model.Error is not null) { <div class="error">@Model.Error</div> }
+<pre>@Model.Json</pre><a asp-page="/Index">← Каталог</a>

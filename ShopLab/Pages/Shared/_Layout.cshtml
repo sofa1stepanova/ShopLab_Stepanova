@@ -1,0 +1,5 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>@ViewData["Title"] · ShopLab</title><link rel="stylesheet" href="~/site.css" asp-append-version="true"></head>
+<body><header><a class="brand" asp-page="/Index">◈ ShopLab</a><nav><a asp-page="/Index">Каталог</a><a asp-page="/Statistics">Статистика</a><a href="/swagger">Swagger API</a></nav><span class="badge">C# + MongoDB • TEACHER</span></header>
+<main>@if (TempData["Message"] is string message) { <div class="notice" role="status">@message</div> }@RenderBody()</main>
+<footer>Учебная лаборатория · Браузер → C# → MongoDB → Compass</footer></body></html>

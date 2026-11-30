@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopLab — Витрина</title>
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<header class="header">
+    <div class="logo">ShopLab</div>
+    <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Поиск по названию...">
+    </div>
+    <div class="admin-status">
+        <button id="btn-login" class="btn-primary">Войти как админ</button>
+        <div id="admin-controls" style="display: none;">
+            <span>Вы админ</span>
+            <button id="btn-add-product">+ Добавить товар</button>
+            <button id="btn-logout">Выйти</button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <aside class="sidebar">
+        <h3>Фильтры</h3>
+        <div class="filter-group">
+            <label>Категория</label>
+            <select id="filter-category"><option value="">Все категории</option></select>
+        </div>
+        <div class="filter-group">
+            <label>Максимальная цена</label>
+            <input type="number" id="filter-max-price" placeholder="Например, 5000">
+        </div>
+        <div class="filter-group">
+            <label>Тег</label>
+            <input type="text" id="filter-tag" placeholder="Например, новинка">
+        </div>
+        <div class="filter-group checkbox">
+            <input type="checkbox" id="filter-instock">
+            <label for="filter-instock">Только в наличии</label>
+        </div>
+        <button id="btn-reset" class="btn-reset">Сбросить фильтры</button>
+    </aside>
+
+    <section class="products-section">
+        <div id="loading" class="loading">Загрузка товаров...</div>
+        <div id="error-msg" class="error-msg" style="display:none;"></div>
+        <div id="products-grid" class="products-grid"></div>
+    </section>
+</main>
+
+<!-- Модальное окно товара -->
+<div id="product-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="close-modal">&times;</span>
+        <div id="modal-body"></div>
+        <div id="admin-actions" style="display: none; margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1rem;">
+            <button id="btn-edit-modal" class="btn-edit">Редактировать</button>
+            <button id="btn-delete-modal" class="btn-delete">Удалить</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно логина -->
+<div id="login-modal" class="modal">
+    <div class="modal-content" style="max-width: 300px;">
+        <span class="close-modal" id="close-login">&times;</span>
+        <h3 style="margin-bottom: 1rem;">Вход для админа</h3>
+        <input type="password" id="admin-password" placeholder="Пароль (123)" style="width: 100%; margin-bottom: 1rem; padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px;">
+        <button id="btn-submit-login" class="btn-primary" style="width: 100%;">Войти</button>
+    </div>
+</div>
+
+<!-- Модальное окно формы товара -->
+<div id="form-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="close-form">&times;</span>
+        <h3 id="form-title" style="margin-bottom: 1rem;">Добавление товара</h3>
+        <div class="form-group">
+            <label>Название</label>
+            <input type="text" id="form-name">
+        </div>
+        <div class="form-group">
+            <label>Категория</label>
+            <input type="text" id="form-category">
+        </div>
+        <div class="form-group">
+            <label>Цена</label>
+            <input type="number" id="form-price">
+        </div>
+        <div class="form-group">
+            <label>Остаток</label>
+            <input type="number" id="form-stock">
+        </div>
+        <div class="form-group">
+            <label>Цвет</label>
+            <input type="text" id="form-color">
+        </div>
+        <div class="form-group">
+            <label>Материал</label>
+            <input type="text" id="form-material">
+        </div>
+        <div class="form-group">
+            <label>Теги (через запятую)</label>
+            <input type="text" id="form-tags">
+        </div>
+        <button id="btn-save-product" class="btn-primary" style="width: 100%; margin-top: 1rem;">Сохранить</button>
+    </div>
+</div>
+
+<script src="shop.js"></script>
+</body>
+</html>
